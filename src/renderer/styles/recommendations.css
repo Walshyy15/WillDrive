@@ -1,0 +1,384 @@
+/* ════════════════════════════════════════════════════════════
+   Recommendation card styles
+   ════════════════════════════════════════════════════════════ */
+
+.recommendation-card {
+  background: var(--wd-bg-card);
+  border: 1px solid var(--wd-border-subtle);
+  border-radius: var(--wd-radius-lg);
+  padding: var(--wd-space-lg);
+  transition: all var(--wd-transition);
+  animation: fadeSlideIn 300ms ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.recommendation-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  border-radius: 4px 0 0 4px;
+}
+
+.recommendation-card.action-archive::before { background: var(--wd-accent); }
+.recommendation-card.action-delete::before { background: var(--wd-danger); }
+.recommendation-card.action-move::before { background: var(--wd-success); }
+.recommendation-card.action-review::before { background: var(--wd-warning); }
+.recommendation-card.action-keep::before { background: var(--wd-success); }
+
+.recommendation-card:hover {
+  border-color: var(--wd-border);
+  box-shadow: var(--wd-shadow-md);
+  transform: translateY(-1px);
+}
+
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Header ── */
+.rec-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--wd-space-md);
+}
+
+.rec-confidence {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.rec-dots {
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+.rec-confidence-pct {
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.rec-confidence-label {
+  font-weight: 500;
+  opacity: 0.8;
+}
+
+.rec-action-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: var(--wd-radius-full);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.rec-action-badge.action-archive {
+  background: var(--wd-accent-dim);
+  color: var(--wd-accent);
+  border: 1px solid rgba(96, 205, 255, 0.2);
+}
+
+.rec-action-badge.action-delete {
+  background: var(--wd-danger-dim);
+  color: var(--wd-danger);
+  border: 1px solid rgba(255, 107, 107, 0.2);
+}
+
+.rec-action-badge.action-move {
+  background: var(--wd-success-dim);
+  color: var(--wd-success);
+  border: 1px solid rgba(108, 203, 95, 0.2);
+}
+
+.rec-action-badge.action-review {
+  background: var(--wd-warning-dim);
+  color: var(--wd-warning);
+  border: 1px solid rgba(252, 182, 77, 0.2);
+}
+
+.rec-action-badge.action-keep {
+  background: var(--wd-success-dim);
+  color: var(--wd-success);
+  border: 1px solid rgba(108, 203, 95, 0.2);
+}
+
+/* ── File Info ── */
+.rec-file-info {
+  display: flex;
+  align-items: center;
+  gap: var(--wd-space-md);
+  margin-bottom: var(--wd-space-md);
+  padding: var(--wd-space-sm) var(--wd-space-md);
+  background: var(--wd-bg-surface);
+  border-radius: var(--wd-radius-md);
+}
+
+.rec-file-icon {
+  font-size: 24px;
+  flex-shrink: 0;
+}
+
+.rec-file-details {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.rec-file-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--wd-text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rec-file-path {
+  font-size: 11px;
+  color: var(--wd-text-muted);
+  font-family: 'Cascadia Code', monospace;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rec-file-size {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--wd-text-secondary);
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Explanation ── */
+.rec-explanation {
+  font-size: 13px;
+  color: var(--wd-text-secondary);
+  line-height: 1.6;
+  margin-bottom: var(--wd-space-md);
+  font-style: italic;
+  padding-left: var(--wd-space-md);
+  border-left: 2px solid var(--wd-border);
+}
+
+/* ── Metadata ── */
+.rec-meta {
+  display: flex;
+  gap: var(--wd-space-lg);
+  font-size: 11px;
+  color: var(--wd-text-muted);
+  margin-bottom: var(--wd-space-md);
+  flex-wrap: wrap;
+}
+
+/* ── Reasons ── */
+.rec-reasons {
+  margin-bottom: var(--wd-space-md);
+  padding: var(--wd-space-sm) var(--wd-space-md);
+  background: var(--wd-bg-surface);
+  border-radius: var(--wd-radius-md);
+  animation: fadeSlideIn 200ms ease;
+}
+
+.rec-reasons h4 {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--wd-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: var(--wd-space-xs);
+}
+
+.rec-reasons ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.rec-reasons li {
+  font-size: 12px;
+  color: var(--wd-text-secondary);
+  padding-left: 16px;
+  position: relative;
+}
+
+.rec-reasons li::before {
+  content: '•';
+  position: absolute;
+  left: 4px;
+  color: var(--wd-accent);
+}
+
+/* ── Actions ── */
+.rec-actions {
+  display: flex;
+  gap: var(--wd-space-sm);
+  flex-wrap: wrap;
+}
+
+.rec-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 16px;
+  border: 1px solid var(--wd-border-subtle);
+  border-radius: var(--wd-radius-md);
+  background: var(--wd-bg-surface);
+  color: var(--wd-text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  font-family: var(--wd-font);
+  cursor: pointer;
+  transition: all var(--wd-transition);
+}
+
+.rec-btn:hover {
+  border-color: var(--wd-border);
+  background: var(--wd-bg-card-hover);
+  color: var(--wd-text-primary);
+}
+
+.rec-btn.accept {
+  background: var(--wd-success-dim);
+  border-color: rgba(108, 203, 95, 0.2);
+  color: var(--wd-success);
+}
+
+.rec-btn.accept:hover {
+  background: rgba(108, 203, 95, 0.25);
+  border-color: var(--wd-success);
+}
+
+.rec-btn.reject {
+  background: var(--wd-danger-dim);
+  border-color: rgba(255, 107, 107, 0.2);
+  color: var(--wd-danger);
+}
+
+.rec-btn.reject:hover {
+  background: rgba(255, 107, 107, 0.25);
+  border-color: var(--wd-danger);
+}
+
+.rec-btn.details {
+  margin-left: auto;
+}
+
+.rec-btn.dismiss {
+  color: var(--wd-text-muted);
+  border-color: transparent;
+  background: transparent;
+}
+
+.rec-btn.dismiss:hover {
+  background: var(--wd-bg-card);
+  color: var(--wd-text-secondary);
+}
+
+/* ── Duplicate Badge ── */
+.rec-duplicate-badge {
+  position: absolute;
+  top: var(--wd-space-md);
+  right: var(--wd-space-md);
+  padding: 2px 10px;
+  background: rgba(167, 139, 250, 0.15);
+  border: 1px solid rgba(167, 139, 250, 0.3);
+  border-radius: var(--wd-radius-full);
+  font-size: 11px;
+  font-weight: 600;
+  color: #a78bfa;
+}
+
+/* ── Recommendations List Container ── */
+.recommendations-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wd-space-md);
+}
+
+.recommendations-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--wd-space-md);
+}
+
+.recommendations-summary {
+  font-size: 14px;
+  color: var(--wd-text-secondary);
+}
+
+.recommendations-summary strong {
+  color: var(--wd-accent);
+}
+
+.rec-filter-pills {
+  display: flex;
+  gap: var(--wd-space-xs);
+}
+
+.rec-filter-pill {
+  padding: 4px 12px;
+  background: var(--wd-bg-surface);
+  border: 1px solid var(--wd-border-subtle);
+  border-radius: var(--wd-radius-full);
+  font-size: 12px;
+  font-weight: 500;
+  font-family: var(--wd-font);
+  color: var(--wd-text-secondary);
+  cursor: pointer;
+  transition: all var(--wd-transition);
+}
+
+.rec-filter-pill:hover {
+  border-color: var(--wd-border);
+  color: var(--wd-text-primary);
+}
+
+.rec-filter-pill.active {
+  background: var(--wd-accent-dim);
+  border-color: rgba(96, 205, 255, 0.3);
+  color: var(--wd-accent);
+}
+
+/* ── Wasted Space Banner ── */
+.wasted-space-banner {
+  display: flex;
+  align-items: center;
+  gap: var(--wd-space-md);
+  padding: var(--wd-space-md) var(--wd-space-lg);
+  background: linear-gradient(135deg, rgba(96, 205, 255, 0.08), rgba(167, 139, 250, 0.05));
+  border: 1px solid rgba(96, 205, 255, 0.15);
+  border-radius: var(--wd-radius-lg);
+  margin-bottom: var(--wd-space-lg);
+}
+
+.wasted-space-value {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  background: linear-gradient(135deg, var(--wd-warning), var(--wd-danger));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.wasted-space-label {
+  font-size: 13px;
+  color: var(--wd-text-secondary);
+  line-height: 1.4;
+}

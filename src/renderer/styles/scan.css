@@ -1,0 +1,308 @@
+/* ════════════════════════════════════════════════════════════
+   Scan view styles
+   ════════════════════════════════════════════════════════════ */
+
+/* ── Target Selection ── */
+.scan-target-section {
+  margin-bottom: var(--wd-space-xl);
+}
+
+.scan-drives {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--wd-space-sm);
+  margin-bottom: var(--wd-space-lg);
+}
+
+.scan-drive-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: var(--wd-space-md) var(--wd-space-lg);
+  background: var(--wd-bg-card);
+  border: 2px solid var(--wd-border-subtle);
+  border-radius: var(--wd-radius-lg);
+  cursor: pointer;
+  transition: all var(--wd-transition);
+  font-family: var(--wd-font);
+  color: var(--wd-text-primary);
+  min-width: 100px;
+}
+
+.scan-drive-btn:hover {
+  border-color: var(--wd-border);
+  background: var(--wd-bg-card-hover);
+  transform: translateY(-2px);
+}
+
+.scan-drive-btn.selected {
+  border-color: var(--wd-accent);
+  background: var(--wd-accent-dim);
+  box-shadow: var(--wd-shadow-glow);
+}
+
+.scan-drive-btn.folder-btn {
+  border-style: dashed;
+}
+
+.scan-drive-icon {
+  font-size: 24px;
+}
+
+.scan-drive-label {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.scan-drive-name {
+  font-size: 11px;
+  color: var(--wd-text-muted);
+  max-width: 100px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ── Selected Path ── */
+.selected-path {
+  display: flex;
+  align-items: center;
+  gap: var(--wd-space-sm);
+  padding: var(--wd-space-sm) var(--wd-space-md);
+  background: var(--wd-bg-input);
+  border-radius: var(--wd-radius-md);
+  margin-bottom: var(--wd-space-lg);
+  font-size: 13px;
+}
+
+.path-label {
+  color: var(--wd-text-muted);
+  font-weight: 500;
+}
+
+.path-value {
+  color: var(--wd-accent);
+  font-family: 'Cascadia Code', monospace;
+  font-size: 12px;
+}
+
+/* ── Start Button ── */
+.scan-start-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 32px;
+  background: linear-gradient(135deg, var(--wd-accent), #a78bfa);
+  border: none;
+  border-radius: var(--wd-radius-md);
+  color: var(--wd-text-inverse);
+  font-size: 16px;
+  font-weight: 700;
+  font-family: var(--wd-font);
+  cursor: pointer;
+  transition: all var(--wd-transition);
+  box-shadow: 0 4px 16px rgba(96, 205, 255, 0.3);
+}
+
+.scan-start-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 24px rgba(96, 205, 255, 0.4);
+}
+
+.scan-start-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btn-icon {
+  font-size: 18px;
+}
+
+/* ── Progress Section ── */
+.scan-progress-section {
+  text-align: center;
+  padding: var(--wd-space-xl) 0;
+}
+
+.scan-progress-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--wd-space-lg);
+  margin-bottom: var(--wd-space-xl);
+}
+
+.scan-progress-header h2 {
+  font-size: 22px;
+  margin-bottom: 0;
+}
+
+.cancel-btn {
+  padding: 6px 16px;
+  background: var(--wd-danger-dim);
+  border: 1px solid rgba(255, 107, 107, 0.3);
+  border-radius: var(--wd-radius-md);
+  color: var(--wd-danger);
+  font-size: 13px;
+  font-weight: 500;
+  font-family: var(--wd-font);
+  cursor: pointer;
+  transition: all var(--wd-transition);
+}
+
+.cancel-btn:hover {
+  background: rgba(255, 107, 107, 0.2);
+}
+
+/* ── Spinner ── */
+.scan-spinner {
+  display: flex;
+  justify-content: center;
+  margin-bottom: var(--wd-space-xl);
+}
+
+.spinner-ring {
+  width: 64px;
+  height: 64px;
+  border: 3px solid var(--wd-border);
+  border-top-color: var(--wd-accent);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ── Live Stats ── */
+.scan-live-stats {
+  display: flex;
+  justify-content: center;
+  gap: var(--wd-space-2xl);
+  margin-bottom: var(--wd-space-xl);
+}
+
+.live-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.live-stat-value {
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  background: linear-gradient(135deg, var(--wd-accent), #a78bfa);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.live-stat-label {
+  font-size: 12px;
+  color: var(--wd-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 500;
+}
+
+/* ── Current Directory ── */
+.scan-current-dir {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--wd-space-sm);
+  padding: var(--wd-space-sm) var(--wd-space-md);
+  background: var(--wd-bg-input);
+  border-radius: var(--wd-radius-md);
+  margin-bottom: var(--wd-space-xl);
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.current-dir-label {
+  color: var(--wd-text-muted);
+  font-size: 12px;
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+.current-dir-path {
+  font-size: 12px;
+  color: var(--wd-text-secondary);
+  font-family: 'Cascadia Code', monospace;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ── Categories Live ── */
+.scan-categories-live {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.scan-categories-live h3 {
+  text-align: center;
+}
+
+.category-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--wd-space-sm);
+}
+
+.category-pill {
+  padding: 4px 12px;
+  background: var(--wd-bg-card);
+  border: 1px solid var(--wd-border-subtle);
+  border-radius: var(--wd-radius-full);
+  font-size: 12px;
+  color: var(--wd-text-secondary);
+  animation: pillPop 200ms ease;
+}
+
+.category-pill strong {
+  color: var(--wd-accent);
+  margin-left: 4px;
+}
+
+@keyframes pillPop {
+  0% { transform: scale(0.8); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* ── Hash Progress ── */
+.hash-progress {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--wd-space-sm);
+  max-width: 400px;
+  margin: 0 auto var(--wd-space-xl);
+}
+
+.hash-progress-bar-container {
+  width: 100%;
+  height: 8px;
+  background: var(--wd-bg-input);
+  border-radius: var(--wd-radius-full);
+  overflow: hidden;
+}
+
+.hash-progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--wd-accent), #a78bfa);
+  border-radius: var(--wd-radius-full);
+  transition: width 300ms ease;
+}
+
+.hash-progress-label {
+  font-size: 12px;
+  color: var(--wd-text-muted);
+  font-weight: 500;
+}
+

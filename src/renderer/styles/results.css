@@ -1,0 +1,413 @@
+/* ════════════════════════════════════════════════════════════
+   Results view styles  
+   ════════════════════════════════════════════════════════════ */
+
+/* ── Tabs ── */
+.results-tabs {
+  display: flex;
+  gap: 2px;
+  margin-bottom: var(--wd-space-xl);
+  background: var(--wd-bg-surface);
+  border-radius: var(--wd-radius-md);
+  padding: 3px;
+  width: fit-content;
+}
+
+.tab-btn {
+  padding: 8px 20px;
+  background: transparent;
+  border: none;
+  border-radius: var(--wd-radius-sm);
+  color: var(--wd-text-secondary);
+  font-size: 13px;
+  font-weight: 600;
+  font-family: var(--wd-font);
+  cursor: pointer;
+  transition: all var(--wd-transition);
+}
+
+.tab-btn:hover { color: var(--wd-text-primary); }
+
+.tab-btn.active {
+  background: var(--wd-bg-card);
+  color: var(--wd-accent);
+  box-shadow: var(--wd-shadow-sm);
+}
+
+/* ── Category Bar ── */
+.category-breakdown {
+  margin-bottom: var(--wd-space-xl);
+}
+
+.category-bar {
+  display: flex;
+  width: 100%;
+  height: 14px;
+  border-radius: var(--wd-radius-full);
+  overflow: hidden;
+  margin-bottom: var(--wd-space-md);
+  gap: 2px;
+}
+
+.cat-bar-segment {
+  min-width: 4px;
+  border-radius: var(--wd-radius-full);
+  transition: all var(--wd-transition-slow);
+  cursor: pointer;
+  position: relative;
+}
+
+.cat-bar-segment:hover {
+  filter: brightness(1.3);
+  transform: scaleY(1.3);
+}
+
+/* ── Category Legend ── */
+.category-legend {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 4px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--wd-radius-md);
+  cursor: pointer;
+  transition: all var(--wd-transition);
+  font-family: var(--wd-font);
+  color: var(--wd-text-secondary);
+  font-size: 13px;
+  width: 100%;
+  text-align: left;
+}
+
+.legend-item:hover {
+  background: var(--wd-bg-card);
+  border-color: var(--wd-border-subtle);
+}
+
+.legend-item.active {
+  background: var(--wd-accent-dim);
+  border-color: rgba(96, 205, 255, 0.2);
+  color: var(--wd-accent);
+}
+
+.legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.legend-icon {
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.legend-label {
+  flex: 1;
+  text-transform: capitalize;
+}
+
+.legend-count {
+  font-weight: 700;
+  color: var(--wd-text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.legend-size {
+  font-size: 11px;
+  color: var(--wd-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── File List ── */
+.file-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.file-row {
+  display: flex;
+  align-items: center;
+  gap: var(--wd-space-md);
+  padding: 10px var(--wd-space-md);
+  background: var(--wd-bg-card);
+  border: 1px solid transparent;
+  border-radius: var(--wd-radius-sm);
+  transition: all var(--wd-transition);
+}
+
+.file-row:hover {
+  background: var(--wd-bg-card-hover);
+  border-color: var(--wd-border-subtle);
+}
+
+.file-row.clutter-row {
+  border-left: 3px solid var(--wd-warning);
+}
+
+.file-icon {
+  font-size: 18px;
+  flex-shrink: 0;
+  width: 24px;
+  text-align: center;
+}
+
+.file-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.file-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--wd-text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.file-path {
+  font-size: 11px;
+  color: var(--wd-text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: 'Cascadia Code', monospace;
+}
+
+.file-category-badge {
+  font-size: 11px;
+  padding: 2px 8px;
+  border: 1px solid;
+  border-radius: var(--wd-radius-full);
+  color: var(--wd-text-secondary);
+  text-transform: capitalize;
+  flex-shrink: 0;
+}
+
+.file-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  flex-shrink: 0;
+  min-width: 70px;
+}
+
+.file-size {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--wd-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.file-age {
+  font-size: 11px;
+  color: var(--wd-text-muted);
+}
+
+/* ── Clutter Badge ── */
+.clutter-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.clutter-badge.score-high {
+  background: var(--wd-danger-dim);
+  color: var(--wd-danger);
+  border: 2px solid rgba(255, 107, 107, 0.3);
+}
+
+.clutter-badge.score-med {
+  background: var(--wd-warning-dim);
+  color: var(--wd-warning);
+  border: 2px solid rgba(252, 182, 77, 0.3);
+}
+
+.clutter-badge.score-low {
+  background: var(--wd-accent-dim);
+  color: var(--wd-accent);
+  border: 2px solid rgba(96, 205, 255, 0.2);
+}
+
+/* ── Files Toolbar ── */
+.files-toolbar {
+  display: flex;
+  gap: var(--wd-space-sm);
+  margin-bottom: var(--wd-space-md);
+  align-items: center;
+}
+
+.search-input {
+  flex: 1;
+  padding: 8px 14px;
+  background: var(--wd-bg-input);
+  border: 1px solid var(--wd-border-subtle);
+  border-radius: var(--wd-radius-md);
+  color: var(--wd-text-primary);
+  font-size: 13px;
+  font-family: var(--wd-font);
+  outline: none;
+  transition: border-color var(--wd-transition);
+}
+
+.search-input:focus {
+  border-color: var(--wd-accent);
+}
+
+.search-input::placeholder {
+  color: var(--wd-text-muted);
+}
+
+.sort-select {
+  padding: 8px 12px;
+  background: var(--wd-bg-input);
+  border: 1px solid var(--wd-border-subtle);
+  border-radius: var(--wd-radius-md);
+  color: var(--wd-text-primary);
+  font-size: 13px;
+  font-family: var(--wd-font);
+  cursor: pointer;
+  outline: none;
+}
+
+.sort-select option {
+  background: var(--wd-bg-card);
+}
+
+.sort-dir-btn {
+  padding: 8px 12px;
+  background: var(--wd-bg-input);
+  border: 1px solid var(--wd-border-subtle);
+  border-radius: var(--wd-radius-md);
+  color: var(--wd-text-primary);
+  font-size: 16px;
+  cursor: pointer;
+  font-family: var(--wd-font);
+  transition: all var(--wd-transition);
+}
+
+.sort-dir-btn:hover {
+  border-color: var(--wd-accent);
+}
+
+.file-list-footer {
+  text-align: center;
+  padding: var(--wd-space-md);
+  color: var(--wd-text-muted);
+  font-size: 12px;
+}
+
+/* ── Clutter Tab ── */
+.clutter-header {
+  margin-bottom: var(--wd-space-lg);
+}
+
+.clutter-summary {
+  font-size: 15px;
+  color: var(--wd-text-secondary);
+}
+
+.clutter-summary strong {
+  color: var(--wd-accent);
+}
+
+/* ── Duplicate Summary ── */
+.duplicate-summary {
+  margin-bottom: var(--wd-space-xl);
+}
+
+.duplicate-stat {
+  display: flex;
+  align-items: baseline;
+  gap: var(--wd-space-sm);
+}
+
+.duplicate-stat .stat-value {
+  font-size: 32px;
+}
+
+.duplicate-stat .stat-label {
+  font-size: 14px;
+}
+
+/* ── Duplicate Groups ── */
+.duplicate-groups {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wd-space-md);
+}
+
+.duplicate-group-card {
+  background: var(--wd-bg-card);
+  border: 1px solid var(--wd-border-subtle);
+  border-radius: var(--wd-radius-lg);
+  overflow: hidden;
+}
+
+.dup-group-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--wd-space-sm) var(--wd-space-md);
+  background: var(--wd-bg-surface);
+  border-bottom: 1px solid var(--wd-border-subtle);
+}
+
+.dup-group-num {
+  font-size: 12px;
+  font-weight: 700;
+  color: #a78bfa;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.dup-group-meta {
+  font-size: 11px;
+  color: var(--wd-text-muted);
+}
+
+.duplicate-group-card .file-list {
+  padding: var(--wd-space-xs);
+}
+
+.duplicate-group-card .file-row {
+  border-radius: var(--wd-radius-sm);
+}
+
+/* ── Inline Duplicate Badge ── */
+.inline-dup-badge {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 1px 6px;
+  background: rgba(167, 139, 250, 0.15);
+  border: 1px solid rgba(167, 139, 250, 0.3);
+  border-radius: var(--wd-radius-full);
+  font-size: 9px;
+  font-weight: 700;
+  color: #a78bfa;
+  letter-spacing: 0.5px;
+  vertical-align: middle;
+}
+
+.file-row.duplicate-row {
+  border-left: 3px solid #a78bfa;
+}
+

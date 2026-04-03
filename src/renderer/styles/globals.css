@@ -1,0 +1,296 @@
+/* ════════════════════════════════════════════════════════════
+   WillDrive — Global Design System
+   Windows 11 Fluent-inspired dark theme
+   ════════════════════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  /* ── Colors: Dark Mode ── */
+  --wd-bg-app: #0f0f0f;
+  --wd-bg-surface: #1e1e1e;
+  --wd-bg-card: #262626;
+  --wd-bg-card-hover: #2e2e2e;
+  --wd-bg-sidebar: #161616;
+  --wd-bg-input: #2a2a2a;
+  --wd-bg-elevated: #333333;
+
+  --wd-text-primary: #f0f0f0;
+  --wd-text-secondary: #a0a0a0;
+  --wd-text-muted: #666666;
+  --wd-text-inverse: #0f0f0f;
+
+  --wd-accent: #60CDFF;
+  --wd-accent-dim: rgba(96, 205, 255, 0.15);
+  --wd-accent-hover: #80d8ff;
+  --wd-success: #6CCB5F;
+  --wd-success-dim: rgba(108, 203, 95, 0.15);
+  --wd-warning: #FCB64D;
+  --wd-warning-dim: rgba(252, 182, 77, 0.15);
+  --wd-danger: #FF6B6B;
+  --wd-danger-dim: rgba(255, 107, 107, 0.15);
+
+  --wd-border: #333333;
+  --wd-border-subtle: #252525;
+  --wd-divider: #2a2a2a;
+
+  /* ── Shadows ── */
+  --wd-shadow-sm: 0 1px 3px rgba(0,0,0,0.4);
+  --wd-shadow-md: 0 4px 16px rgba(0,0,0,0.5);
+  --wd-shadow-lg: 0 8px 32px rgba(0,0,0,0.6);
+  --wd-shadow-glow: 0 0 20px rgba(96, 205, 255, 0.15);
+
+  /* ── Spacings ── */
+  --wd-space-xs: 4px;
+  --wd-space-sm: 8px;
+  --wd-space-md: 16px;
+  --wd-space-lg: 24px;
+  --wd-space-xl: 32px;
+  --wd-space-2xl: 48px;
+
+  /* ── Radii ── */
+  --wd-radius-sm: 6px;
+  --wd-radius-md: 10px;
+  --wd-radius-lg: 14px;
+  --wd-radius-full: 9999px;
+
+  /* ── Typography ── */
+  --wd-font: 'Inter', 'Segoe UI Variable', 'Segoe UI', system-ui, sans-serif;
+
+  /* ── Transitions ── */
+  --wd-transition-fast: 120ms ease;
+  --wd-transition: 200ms ease;
+  --wd-transition-slow: 350ms cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* ── Sidebar ── */
+  --sidebar-width: 220px;
+  --sidebar-collapsed-width: 60px;
+  --titlebar-height: 40px;
+}
+
+/* ── Reset & Base ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+  background: var(--wd-bg-app);
+  color: var(--wd-text-primary);
+  font-family: var(--wd-font);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  user-select: none;
+}
+
+#app {
+  height: 100%;
+}
+
+/* ── App Shell ── */
+.app-shell {
+  display: flex;
+  height: 100%;
+  background: var(--wd-bg-app);
+}
+
+.titlebar-drag-region {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--titlebar-height);
+  -webkit-app-region: drag;
+  z-index: 999;
+  pointer-events: none;
+}
+
+.app-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.app-content {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-top: var(--titlebar-height);
+  scrollbar-width: thin;
+  scrollbar-color: var(--wd-border) transparent;
+}
+
+.app-content::-webkit-scrollbar {
+  width: 6px;
+}
+
+.app-content::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.app-content::-webkit-scrollbar-thumb {
+  background: var(--wd-border);
+  border-radius: 3px;
+}
+
+/* ── View Container ── */
+.view-container {
+  padding: var(--wd-space-xl) var(--wd-space-2xl);
+  max-width: 1200px;
+  animation: fadeIn 300ms ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.view-header {
+  margin-bottom: var(--wd-space-xl);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.view-header h1 {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: var(--wd-text-primary);
+}
+
+.view-subtitle {
+  font-size: 14px;
+  color: var(--wd-text-secondary);
+  margin-top: 4px;
+}
+
+/* ── Section Headers ── */
+h2 {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: var(--wd-space-md);
+  color: var(--wd-text-primary);
+}
+
+h3 {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: var(--wd-space-sm);
+  color: var(--wd-text-secondary);
+}
+
+/* ── Buttons ── */
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: var(--wd-bg-card);
+  border: 1px solid var(--wd-border);
+  border-radius: var(--wd-radius-md);
+  color: var(--wd-text-primary);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--wd-transition);
+}
+
+.btn-secondary:hover {
+  background: var(--wd-bg-card-hover);
+  border-color: var(--wd-accent);
+}
+
+/* ── Stats Row ── */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: var(--wd-space-md);
+  margin-bottom: var(--wd-space-xl);
+}
+
+.stat-card {
+  background: var(--wd-bg-card);
+  border: 1px solid var(--wd-border-subtle);
+  border-radius: var(--wd-radius-lg);
+  padding: var(--wd-space-lg) var(--wd-space-md);
+  text-align: center;
+  transition: all var(--wd-transition);
+}
+
+.stat-card:hover {
+  border-color: var(--wd-border);
+  transform: translateY(-2px);
+  box-shadow: var(--wd-shadow-md);
+}
+
+.stat-card.glow {
+  border-color: rgba(96, 205, 255, 0.3);
+  box-shadow: var(--wd-shadow-glow);
+}
+
+.stat-card.warning { border-color: rgba(252, 182, 77, 0.3); }
+.stat-card.accent { border-color: rgba(96, 205, 255, 0.3); }
+
+.stat-value {
+  display: block;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  background: linear-gradient(135deg, var(--wd-accent), #a78bfa);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.stat-card.warning .stat-value {
+  background: linear-gradient(135deg, var(--wd-warning), #FF6B6B);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.stat-card.accent .stat-value {
+  background: linear-gradient(135deg, var(--wd-success), var(--wd-accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.stat-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--wd-text-muted);
+  margin-top: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* ── Empty State ── */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--wd-space-2xl);
+  color: var(--wd-text-muted);
+  text-align: center;
+}
+
+.empty-icon {
+  font-size: 48px;
+  margin-bottom: var(--wd-space-md);
+  opacity: 0.5;
+}
+
+/* ── Header Actions ── */
+.header-actions {
+  display: flex;
+  gap: var(--wd-space-sm);
+  align-items: center;
+}
